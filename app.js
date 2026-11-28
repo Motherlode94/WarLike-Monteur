@@ -298,6 +298,17 @@ $('exportVideo').onclick=async()=>{if(exporting||!clips.length)return;const supp
  }catch(err){status('Export interrompu : '+err.message);if(recorder&&recorder.state!=='inactive')recorder.stop();}
  finally{video.pause();music.pause();pauseExtraTracks();if(stream)for(const track of stream.getTracks())if(track.kind==='video')track.stop();exporting=false;$('exportVideo').disabled=false;$('mode').textContent='PRÉVISUALISATION';await seek(0);renderInspector();}
 };
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!e.target.closest('input,textarea,select,button,[contenteditable]')){e.preventDefault();togglePlay();}});
+document.addEventListener('keydown',e=>{
+ if(exporting||e.repeat||e.defaultPrevented||e.target.closest('input,textarea,select,button,[contenteditable]')||document.querySelector('dialog[open]'))return;
+ const key=e.key.toLowerCase(),mod=e.ctrlKey||e.metaKey;
+ if(mod){if(key==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}else if(key==='y'){e.preventDefault();$('redo').click()}return}
+ if(e.altKey)return;
+ if(e.code==='Space'){e.preventDefault();togglePlay()}
+ else if(key==='arrowleft'||key==='arrowright'){e.preventDefault();seek(clock+(key==='arrowleft'?-1:1)*(e.shiftKey?1:1/30))}
+ else if(key==='home'||key==='end'){e.preventDefault();seek(key==='home'?0:duration)}
+ else if(key==='delete'){e.preventDefault();if(selection>=0)$('removeClip').click()}
+ else if(key==='s'){e.preventDefault();if(clips.length)$('split').click()}
+});
+const shortcuts=document.createElement('details');shortcuts.innerHTML='<summary>Raccourcis montage</summary><p>Espace : lecture/pause · S : couper · Suppr : supprimer · ←/→ : image précédente/suivante à 30 i/s · Maj + ←/→ : 1 seconde · Home/End : début/fin · Ctrl+Z : annuler · Ctrl+Maj+Z : rétablir.</p>';document.querySelector('.timeline-actions').after(shortcuts);
 window.addEventListener('beforeunload',()=>{assets.forEach(a=>URL.revokeObjectURL(a.url));audioAssets.forEach(a=>URL.revokeObjectURL(a.url));});
 renderAssets();renderTimeline();renderInspector();renderAudio();historyButtons();updateLayout();updateClock();
