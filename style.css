@@ -26,3 +26,29 @@
 .effects-panel .inspect-actions button{flex:1}
 @media(max-width:1150px){.effects-panel{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px;align-items:end}.effects-panel h3,.effects-panel .hint,.effects-panel .kf-tabs,.effects-panel .inspect-actions{grid-column:1/-1}}
 @media(max-width:650px){.effects-panel{display:block;padding:12px}.kf-tabs{grid-template-columns:1fr 1fr}}
+
+/* Desktop editing workspace: keep transport and video timeline in the viewport. */
+@media(min-width:1151px) and (min-height:650px){
+ .app{height:100dvh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+ .top{flex-wrap:nowrap;padding:6px 12px;gap:12px;min-height:46px}
+ .brand{flex:0 0 auto;gap:8px}.logo{width:34px;height:34px;font-size:22px}
+ .top-actions{flex:1;min-width:0;justify-content:flex-end;gap:5px}
+ .top-actions select{width:170px;max-width:100%;margin:0;padding:5px 8px;min-height:30px}
+ .top-actions button,.top-actions .button{min-height:30px;padding:5px 9px;font-size:12px;margin:0;white-space:nowrap}
+ .top-actions .pill{font-size:10px;white-space:nowrap}
+ .workspace{min-height:0;min-width:0;grid-template-columns:minmax(180px,220px) minmax(0,1fr) minmax(220px,280px);gap:6px;padding:6px;align-items:stretch;overflow:hidden}
+ .panel{border-radius:5px;padding:10px;min-height:0}
+ .library,.inspector{position:static;max-height:none;min-width:0;overflow:auto;overscroll-behavior:contain}
+ .center{min-height:0;grid-template-rows:minmax(180px,1fr) minmax(200px,40%);gap:6px;overflow:hidden}
+ .viewer{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;overflow:hidden;min-height:0}
+ .viewer .stage{aspect-ratio:auto!important;min-height:0;width:100%;height:100%;border-radius:4px}
+ .transport{margin:5px 0;gap:7px}.transport button{min-height:30px;padding:4px 8px}.transport .play{width:34px;height:34px;font-size:16px}
+ .section-head{margin-bottom:6px}.section-head h2{font-size:14px}
+ .timeline{overflow:auto;overscroll-behavior:contain;min-height:0}
+ .timeline>.hint{margin:4px 0 7px}.timeline-track{min-height:76px;padding:5px}.clip{min-height:65px;padding:6px}
+ .timeline-actions{margin-top:6px;gap:4px}.timeline-actions button{min-height:29px;padding:5px 7px}
+ .audio-lane{margin-top:7px;padding:8px}.audio-lane label{margin:5px 0}
+ .inspector fieldset,.effects-panel{min-width:0;max-width:100%}.inspector input,.inspector select{max-width:100%;min-width:0}.inspector label{overflow-wrap:anywhere}.effects-panel{padding:8px;margin-top:10px}
+ .inspector input[type=range]{width:100%}.inspector input[type=file]{width:100%;font-size:11px}
+ .library label,.inspector label{margin:7px 0}.library input:not([type=file]):not([type=range]),.library select,.inspector input:not([type=file]):not([type=range]),.inspector select{padding:7px;margin-top:4px}
+}
