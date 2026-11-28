@@ -72,3 +72,5 @@ test('exports two real video clips with a separately imported audible audio trac
   expect(Number(match[1])).toBeGreaterThan(-65);
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('desktop splitters resize panels and persist without hiding the timeline',async({page})=>{await page.setViewportSize({width:1440,height:900});await page.goto('/');const handle=page.getByRole('separator',{name:'Largeur médias'});await expect(handle).toBeVisible();const before=await page.locator('.library').boundingBox();await handle.focus();await page.keyboard.press('ArrowRight');const after=await page.locator('.library').boundingBox();expect(after.width).toBeGreaterThan(before.width);await page.reload();await expect(handle).toBeVisible();expect(Math.abs((await page.locator('.library').boundingBox()).width-after.width)).toBeLessThan(2);const timeline=await page.locator('.timeline').boundingBox();expect(timeline.y+timeline.height).toBeLessThanOrEqual(901);});
