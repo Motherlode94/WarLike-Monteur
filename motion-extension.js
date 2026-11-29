@@ -1,5 +1,9 @@
 import {normalizeEffects,normalizeKeyframe} from './compositing.js';
 export const MOTION_ID='monteur-motion-studio';
+// Packs de mouvements acceptés depuis WarLike Asset Stores. Ajouter ici l'identifiant de tout nouveau pack publié.
+export const MOTION_IDS=Object.freeze([MOTION_ID,'monteur-cinematic-motions','monteur-social-motions']);
+// La boutique publie ses entrées en « 1.0 » (anciennes) ou « 1.0.0 » (récentes).
+export const EXTENSION_VERSIONS=Object.freeze(['1.0','1.0.0']);
 export const MOTION_SCHEMA='warlike.monteur.motion-pack.v1';
 const ranges={scale:[20,400],x:[-100,100],y:[-100,100],rotation:[-360,360],opacity:[0,100]};
 export function validateMotionPack(data){
@@ -13,9 +17,15 @@ export function validateMotionPack(data){
  return {schema:MOTION_SCHEMA,presets};
 }
 export function installedMotionPresets(storage){
- try{const records=JSON.parse(storage.getItem('warlike.extensions.v1')||'{}'),entry=records[MOTION_ID];if(!entry?.enabled||entry.schema!==MOTION_SCHEMA)return [];return validateMotionPack(entry.data).presets}catch{return []}
+ let records;try{records=JSON.parse(storage.getItem('warlike.extensions.v1')||'{}')}catch{return []}
+ if(!records||typeof records!=='object'||Array.isArray(records))return [];
+ // Le pack d'origine garde ses identifiants ; ceux des autres packs sont préfixés pour rester uniques.
+ return MOTION_IDS.flatMap(packId=>{
+  const entry=records[packId];if(!entry?.enabled||entry.schema!==MOTION_SCHEMA)return [];
+  try{return validateMotionPack(entry.data).presets.map(p=>packId===MOTION_ID?p:{...p,id:packId+':'+p.id})}catch{return []}
+ });
 }
 export function applyMotionPreset(effects,preset){
- const checked=validateMotionPack({schema:MOTION_SCHEMA,presets:[preset]}).presets[0],current=normalizeEffects(effects);
+ const checked=validateMotionPack({schema:MOTION_SCHEMA,presets:[{...preset,id:String(preset?.id??'').split(':').pop()}]}).presets[0],current=normalizeEffects(effects);
  return {...current,start:{...checked.start},end:{...checked.end}};
 }
