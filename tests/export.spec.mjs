@@ -26,8 +26,9 @@ test('exports two real video clips with a separately imported audible audio trac
   await page.goto('/');
   await page.locator('#files').setInputFiles([a,b]);
   await expect(page.locator('#assets .asset')).toHaveCount(2,{timeout:15000});
-  await page.locator('#assets .asset button').first().click();
-  await page.locator('#assets .asset button').nth(1).click();
+  // Each asset card has two buttons (add to the timeline, preview the source): name the one that is meant.
+  await page.locator('#assets .asset').nth(0).getByRole('button',{name:/Ajouter/}).click();
+  await page.locator('#assets .asset').nth(1).getByRole('button',{name:/Ajouter/}).click();
   await expect(page.locator('#clips .clip')).toHaveCount(2);
   await page.locator('#audioFiles').setInputFiles(music);
   await expect(page.locator('#audioClips .audio-item')).toHaveCount(1,{timeout:15000});

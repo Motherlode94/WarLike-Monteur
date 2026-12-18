@@ -93,3 +93,10 @@ Tests : `npm run test:unit` contrôle les valeurs par défaut, les limites et l'
 Dans l'inspecteur du clip sélectionné, utiliser **Importer un effet WarLike Node** pour charger le fichier `warlike-node-effect.json` exporté par WarLike Node. L'adaptateur `node-bridge.js` valide un graphe linéaire de traitement d'image et convertit les opérations `brightness`, `contrast`, `saturation`, `grayscale` en valeurs de correction couleur Monteur. Les réglages sont appliqués au clip, enregistrés dans le projet et annulables. Les graphes multicouches, les masques, les shaders GPU, les vidéos intégrées et les keyframes des nœuds ne peuvent pas encore être reproduits par cet adaptateur et sont refusés. Les médias Node ne sont pas transférés.
 
 `npm run test:unit` inclut des tests de compatibilité du format d'échange.
+
+## Sécurité et vérification — version 0.2.2
+
+- Le site est servi avec une politique de sécurité (`_headers`) : seul le code de ce dépôt s'exécute, aucune requête ne part vers un autre site. Les vidéos, sons et images restent ceux que tu importes, dans le navigateur.
+- Le script de `extensions.html` vit désormais dans `extensions.js`.
+- `npm run test:unit` lance tous les tests unitaires, dont `tests/policy.test.mjs` ; `npm run test:export` réalise un vrai export WebM dans Chromium (ffmpeg requis). Les deux tournent aussi sur chaque pull request.
+- Les règles du dépôt sont dans `AGENTS.md`.

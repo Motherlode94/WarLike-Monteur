@@ -33,7 +33,7 @@ test('short source audio clamps long fades rather than changing clip length',()=
  assert.equal(changed.volume,75);assert.equal(changed.offset,10);
 });
 test('store extension is registered in the target installer and has a live consumer',()=>{
- const installer=readFileSync(new URL('../extensions.html',import.meta.url),'utf8');
+ const installer=readFileSync(new URL('../extensions.js',import.meta.url),'utf8');
  const app=readFileSync(new URL('../app.js',import.meta.url),'utf8');
  assert.match(installer,/AUDIO_FADE_ID\]:AUDIO_FADE_SCHEMA/);
  assert.match(installer,/validateAudioFadePack\(payload\)/);
