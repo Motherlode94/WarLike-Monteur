@@ -40,7 +40,7 @@ test('several motion packs can be installed together; other packs get prefixed i
  assert.deepEqual(installedMotionPresets({getItem:()=>'{'}),[]);assert.deepEqual(installedMotionPresets({getItem:()=>'[]'}),[]);
 });
 test('the extensions page accepts every motion pack id and both catalogue version styles',()=>{
- const page=readFileSync(new URL('../extensions.html',import.meta.url),'utf8');
+ const page=readFileSync(new URL('../extensions.js',import.meta.url),'utf8');
  assert.match(page,/MOTION_IDS\.map\(id=>\[id,MOTION_SCHEMA\]\)/);assert.match(page,/EXTENSION_VERSIONS\.includes\(data\.version\)/);assert.match(page,/MOTION_IDS\.includes\(data\.id\)\)validateMotionPack/);
  assert.doesNotMatch(page,/data\.version!=='1\.0'/);
 });

@@ -2,6 +2,7 @@ name: Validate video and audio export
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 jobs:
   real-webm-export:
